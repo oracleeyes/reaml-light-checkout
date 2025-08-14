@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealmLight Kits — Multichain Crypto Checkout</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <h1>RealmLight Kits — Multichain Checkout</h1>
+      <p class="sub">Select a chain, send payment, paste TX hash to unlock delivery.</p>
+    </header>
+
+    <section class="chains">
+      <button class="chain-btn" data-chain="ethereum">ETH</button>
+      <button class="chain-btn" data-chain="base">Base</button>
+      <button class="chain-btn" data-chain="bsc">BSC</button>
+      <button class="chain-btn" data-chain="polygon">Polygon</button>
+    </section>
+
+    <section class="panel">
+      <div class="left">
+        <h2 id="chainLabel">Chain: Ethereum</h2>
+        <div class="wallet-box">
+          <div class="label">Receive Wallet</div>
+          <code id="wallet">0x781E5D172de76477bFFF7BF9c3D88e1606647Eb6</code>
+          <button id="copyBtn" class="copy">Copy</button>
+        </div>
+
+        <div class="qr">
+          <img id="qrImg" alt="Payment QR" />
+        </div>
+
+        <div class="note">
+          Send the exact amount in the selected chain's native token (e.g., ETH, BNB, MATIC) or approved stablecoin per product page.
+        </div>
+      </div>
+
+      <div class="right">
+        <h3>Confirm Payment</h3>
+        <label for="txid">Paste your TX hash</label>
+        <input id="txid" type="text" placeholder="0x… (66 chars)" />
+        <button id="checkBtn" class="primary">Validate TX Format</button>
+        <pre id="result" class="result" hidden></pre>
+
+        <div class="divider"></div>
+
+        <h3>After Verification</h3>
+        <p class="small">
+          On-chain auto-verify can be added to release your download link instantly.
+          For now, valid TX format notifies us for manual confirmation.
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>RealmLight Kits — Sovereign Crypto Checkout</span>
+    </footer>
+  </main>
+
+  <script>
+    window.REALMLIGHT = {
+      wallet: "0x781E5D172de76477bFFF7BF9c3D88e1606647Eb6",
+      chains: {
+        ethereum: { id: 1, label: "Ethereum", symbol: "ETH" },
+        base:     { id: 8453, label: "Base", symbol: "ETH" },
+        bsc:      { id: 56, label: "BSC", symbol: "BNB" },
+        polygon:  { id: 137, label: "Polygon", symbol: "MATIC" }
+      }
+    };
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
